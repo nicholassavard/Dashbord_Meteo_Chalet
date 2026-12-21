@@ -46,7 +46,7 @@ body{
 }
 .title h1{font-size:1.8rem;margin-bottom:6px;}
 .title p{color:var(--muted);}
-.header-right{display:flex;align-items:center;gap:12px;}
+.header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
 .versions-link{
   display:inline-flex;
   align-items:center;
@@ -62,6 +62,10 @@ body{
   transition:.2s;
 }
 .versions-link:hover{color:white;border-color:rgba(255,255,255,.18);}
+.version-switch{display:inline-flex;gap:4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:4px;}
+.version-btn{display:inline-flex;align-items:center;gap:6px;color:var(--muted);padding:8px 14px;border-radius:999px;text-decoration:none;font-size:.82rem;font-weight:600;transition:.2s;}
+.version-btn:hover{color:white;}
+.version-btn.active{background:rgba(0,200,255,.16);color:white;box-shadow:inset 0 0 0 1px rgba(0,200,255,.35);}
 .live{
   display:flex;
   align-items:center;
@@ -230,6 +234,10 @@ tr:hover td{background:rgba(255,255,255,.02);}
       <p>Ecowitt GW3000B · Dashboard météo premium</p>
     </div>
     <div class="header-right">
+      <nav class="version-switch" aria-label="Choisir la version">
+        <a href="index.html" class="version-btn active">🏡 Chalet</a>
+        <a href="maison.html" class="version-btn">🏠 Maison</a>
+      </nav>
       <a href="versions.html" class="versions-link">📋 Versions</a>
       <div class="live">
         <div class="dot"></div>
