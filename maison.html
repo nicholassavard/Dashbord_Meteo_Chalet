@@ -265,7 +265,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
       <div class="meta"><span id="int-hum">💧 --%</span><span id="int-min">↓ --</span><span id="int-max">↑ --</span></div>
     </div>
     <div class="card">
-      <div class="label">🪨 Cave</div>
+      <div class="label">🚗 Garage</div>
       <div class="value" style="color:var(--teal)"><span id="cave-temp">--</span><span class="unit">°C</span></div>
       <div class="meta"><span id="cave-hum">💧 --%</span><span id="cave-min">↓ --</span><span id="cave-max">↑ --</span></div>
     </div>
@@ -317,7 +317,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
     </div>
     <div class="panel">
       <div class="panel-head">
-        <div class="panel-title">🪨 Cave</div>
+        <div class="panel-title">🚗 Garage</div>
         <div class="panel-sub" id="range-cave"></div>
       </div>
       <canvas id="chart-cave"></canvas>
@@ -355,7 +355,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
     <div class="panel">
       <div class="panel-head">
         <div class="panel-title">Humidité</div>
-        <div class="panel-sub">Ext. vs Int. vs Cave</div>
+        <div class="panel-sub">Ext. vs Int. vs Garage</div>
       </div>
       <canvas id="chart-hum"></canvas>
     </div>
@@ -382,7 +382,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
             <th>Ext.</th>
             <th>Int.</th>
             <th>Eau (°F)</th>
-            <th>🪨 Cave</th>
+            <th>🚗 Garage</th>
             <th>🛏 Chambre</th>
             <th>🌿 Serre</th>
             <th>Hum.Ext</th>
@@ -487,7 +487,7 @@ function makeChart(id,color,label='Valeur'){
 charts.ext    = makeChart('chart-ext','rgb(0,200,255)','Ext.');
 charts.int    = makeChart('chart-int','rgb(57,217,138)','Int.');
 charts.water  = makeChart('chart-water','rgb(123,97,255)','Eau');
-charts.cave   = makeChart('chart-cave','rgb(0,229,204)','Cave');
+charts.cave   = makeChart('chart-cave','rgb(0,229,204)','Garage');
 charts.master = makeChart('chart-master','rgb(255,97,166)','Chambre');
 charts.serre  = makeChart('chart-serre','rgb(255,140,66)','Serre');
 charts.hum    = makeChart('chart-hum','rgb(57,217,138)','Hum.');
@@ -587,7 +587,7 @@ function buildAlerts(temp,hum,humCave,tempSerre){
   if(temp<=2)  list.push('<div class="alert warn">❄️ Risque de gel extérieur</div>');
   if(temp>=28) list.push('<div class="alert warn">🔥 Température élevée dehors</div>');
   if(hum>=85)  list.push('<div class="alert info">💧 Humidité extérieure élevée</div>');
-  if(humCave && humCave>=90) list.push('<div class="alert warn">🪨 Humidité cave critique ('+humCave+'%)</div>');
+  if(humCave && humCave>=90) list.push('<div class="alert warn">🚗 Humidité garage critique ('+humCave+'%)</div>');
   if(tempSerre && tempSerre>=35) list.push('<div class="alert warn">🌿 Serre trop chaude ('+parseFloat(tempSerre).toFixed(1)+'°C)</div>');
   document.getElementById('alerts').innerHTML=list.join('');
 }
@@ -688,7 +688,7 @@ function updateHumChart(ext,intd,cave){
   charts.hum.data.datasets=[
     {label:'Ext.',data:ext.map(x=>x.v),borderColor:'rgb(0,200,255)',backgroundColor:'rgba(0,200,255,.1)',fill:true,tension:.35,pointRadius:0},
     {label:'Int.',data:intd.map(x=>x.v),borderColor:'rgb(57,217,138)',backgroundColor:'rgba(57,217,138,.1)',fill:true,tension:.35,pointRadius:0},
-    {label:'Cave',data:cave.map(x=>x.v),borderColor:'rgb(0,229,204)',backgroundColor:'rgba(0,229,204,.06)',fill:true,tension:.35,pointRadius:0}
+    {label:'Garage',data:cave.map(x=>x.v),borderColor:'rgb(0,229,204)',backgroundColor:'rgba(0,229,204,.06)',fill:true,tension:.35,pointRadius:0}
   ];
   charts.hum.options.plugins.legend={labels:{color:'#eef5ff',boxWidth:12}};
   charts.hum.update();
