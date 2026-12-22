@@ -283,14 +283,9 @@ tr:hover td{background:rgba(255,255,255,.02);}
       <div class="meta"><span id="master-hum">💧 --%</span><span id="master-min">↓ --</span><span id="master-max">↑ --</span></div>
     </div>
     <div class="card">
-      <div class="label">🌿 Serre</div>
+      <div class="label">🪨 Cave</div>
       <div class="value" style="color:var(--orange)"><span id="serre-temp">--</span><span class="unit">°C</span></div>
       <div class="meta"><span id="serre-hum">💧 --%</span><span id="serre-min">↓ --</span><span id="serre-max">↑ --</span></div>
-    </div>
-    <div class="card">
-      <div class="label">💧 Eau (rivière)</div>
-      <div class="value" style="color:var(--purple)"><span id="water-temp">--</span><span class="unit">°F</span></div>
-      <div class="meta"><span id="water-min">↓ --</span><span id="water-max">↑ --</span></div>
     </div>
   </div>
 
@@ -342,17 +337,10 @@ tr:hover td{background:rgba(255,255,255,.02);}
     </div>
     <div class="panel">
       <div class="panel-head">
-        <div class="panel-title">🌿 Serre</div>
+        <div class="panel-title">🪨 Cave</div>
         <div class="panel-sub" id="range-serre"></div>
       </div>
       <canvas id="chart-serre"></canvas>
-    </div>
-    <div class="panel">
-      <div class="panel-head">
-        <div class="panel-title">💧 Eau (rivière)</div>
-        <div class="panel-sub" id="range-water"></div>
-      </div>
-      <canvas id="chart-water"></canvas>
     </div>
   </div>
 
@@ -389,10 +377,9 @@ tr:hover td{background:rgba(255,255,255,.02);}
             <th>Heure</th>
             <th>Ext.</th>
             <th>Int.</th>
-            <th>Eau (°F)</th>
             <th>🚗 Garage</th>
             <th>🛏 Chambre</th>
-            <th>🌿 Serre</th>
+            <th>🪨 Cave</th>
             <th>Hum.Ext</th>
             <th>Hum.Int</th>
           </tr>
@@ -403,7 +390,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
   </div>
 
   <div class="footer">
-    <div>GW3000B · Ecowitt · 8 capteurs actifs</div>
+    <div>GW3000B · Ecowitt · 7 capteurs actifs</div>
     <div><a href="versions.html" style="color:var(--muted);text-decoration:none;">📋 Versions</a> &nbsp;·&nbsp; F = plein écran</div>
   </div>
 
@@ -415,7 +402,6 @@ const APP_KEY = '4E38524335ACBCBFA94809FD60EB2071';
 const API_KEY = 'c6288d22-7592-4772-b9c9-e472e08e3421';
 const MAC     = '84:1F:E8:35:E4:93';
 
-const toF = c => (parseFloat(c)*9/5+32).toFixed(1);  // °C → °F
 
 let CURRENT_RANGE = '1d';
 
@@ -494,10 +480,9 @@ function makeChart(id,color,label='Valeur'){
 /* init charts */
 charts.ext    = makeChart('chart-ext','rgb(0,200,255)','Ext.');
 charts.int    = makeChart('chart-int','rgb(57,217,138)','Int.');
-charts.water  = makeChart('chart-water','rgb(123,97,255)','Eau');
 charts.cave   = makeChart('chart-cave','rgb(0,229,204)','Garage');
 charts.master = makeChart('chart-master','rgb(255,97,166)','Chambre');
-charts.serre  = makeChart('chart-serre','rgb(255,140,66)','Serre');
+charts.serre  = makeChart('chart-serre','rgb(255,140,66)','Cave');
 charts.hum    = makeChart('chart-hum','rgb(57,217,138)','Hum.');
 charts.pres   = makeChart('chart-pres','rgb(255,140,66)','hPa');
 
@@ -520,7 +505,6 @@ async function loadLive(){
     const data=await apiFetch('real_time','&call_back=all');
     const ch1=data.temp_and_humidity_ch1||{};
     const inn=data.indoor||{};
-    const ch2=data.temp_and_humidity_ch2||{};
     const ch3=data.temp_and_humidity_ch3||{};
     const ch4=data.temp_and_humidity_ch4||{};
     const ch5=data.temp_and_humidity_ch5||{};
@@ -530,7 +514,6 @@ async function loadLive(){
 
     const te=get(ch1,'temperature');
     const ti=get(inn,'temperature');
-    const tw=get(ch2,'temperature');
     const tc=get(ch3,'temperature');
     const tm=get(ch4,'temperature');
     const ts=get(ch5,'temperature');
@@ -546,7 +529,6 @@ async function loadLive(){
 
     if(te!==null) document.getElementById('ext-temp').textContent=parseFloat(te).toFixed(1);
     if(ti!==null) document.getElementById('int-temp').textContent=parseFloat(ti).toFixed(1);
-    if(tw!==null) document.getElementById('water-temp').textContent=toF(tw);
     if(tc!==null) document.getElementById('cave-temp').textContent=parseFloat(tc).toFixed(1);
     if(tm!==null) document.getElementById('master-temp').textContent=parseFloat(tm).toFixed(1);
     if(ts!==null) document.getElementById('serre-temp').textContent=parseFloat(ts).toFixed(1);
@@ -596,7 +578,7 @@ function buildAlerts(temp,hum,humCave,tempSerre){
   if(temp>=28) list.push('<div class="alert warn">🔥 Température élevée dehors</div>');
   if(hum>=85)  list.push('<div class="alert info">💧 Humidité extérieure élevée</div>');
   if(humCave && humCave>=90) list.push('<div class="alert warn">🚗 Humidité garage critique ('+humCave+'%)</div>');
-  if(tempSerre && tempSerre>=35) list.push('<div class="alert warn">🌿 Serre trop chaude ('+parseFloat(tempSerre).toFixed(1)+'°C)</div>');
+  if(tempSerre && tempSerre>=35) list.push('<div class="alert warn">🪨 Cave trop chaude ('+parseFloat(tempSerre).toFixed(1)+'°C)</div>');
   document.getElementById('alerts').innerHTML=list.join('');
 }
 
@@ -615,7 +597,6 @@ async function loadHistory(){
     `&call_back=` +
     `indoor.temperature,indoor.humidity,` +
     `temp_and_humidity_ch1.temperature,temp_and_humidity_ch1.humidity,` +
-    `temp_and_humidity_ch2.temperature,` +
     `temp_and_humidity_ch3.temperature,temp_and_humidity_ch3.humidity,` +
     `temp_and_humidity_ch4.temperature,temp_and_humidity_ch4.humidity,` +
     `temp_and_humidity_ch5.temperature,temp_and_humidity_ch5.humidity,` +
@@ -634,8 +615,6 @@ async function loadHistory(){
 
   const ext   =parse(data,'temp_and_humidity_ch1','temperature');
   const intd  =parse(data,'indoor','temperature');
-  const watC  =parse(data,'temp_and_humidity_ch2','temperature');
-  const wat   =watC.map(x=>({t:x.t,v:parseFloat((x.v*9/5+32).toFixed(1))})); // °F
   const cave  =parse(data,'temp_and_humidity_ch3','temperature');
   const master=parse(data,'temp_and_humidity_ch4','temperature');
   const serre =parse(data,'temp_and_humidity_ch5','temperature');
@@ -650,18 +629,16 @@ async function loadHistory(){
 
   updateChart(charts.ext,   ext);
   updateChart(charts.int,   intd);
-  updateChart(charts.water, wat);
   updateChart(charts.cave,  cave);
   updateChart(charts.master,master);
   updateChart(charts.serre, serre);
   updateChart(charts.pres,  pres);
 
   updateHumChart(hext,hint,hcave);
-  buildTable(ext,intd,wat,cave,master,serre,hext,hint);
+  buildTable(ext,intd,cave,master,serre,hext,hint);
 
   setRanges(ext,   'ext');
   setRanges(intd,  'int');
-  setRanges(wat,   'water');
   setRanges(cave,  'cave');
   setRanges(master,'master');
   setRanges(serre, 'serre');
@@ -669,7 +646,6 @@ async function loadHistory(){
 
   setMinMax(ext,   'ext');
   setMinMax(intd,  'int');
-  setMinMax(wat,   'water');
   setMinMax(cave,  'cave');
   setMinMax(master,'master');
   setMinMax(serre, 'serre');
@@ -723,7 +699,7 @@ function setMinMax(data,key){
 }
 
 /* ─── TABLE ─── */
-function buildTable(ext,intd,wat,cave,master,serre,hext,hint){
+function buildTable(ext,intd,cave,master,serre,hext,hint){
   const tbody=document.getElementById('tbody');
   const rows=ext.slice(-48).reverse();
 
@@ -737,13 +713,11 @@ function buildTable(ext,intd,wat,cave,master,serre,hext,hint){
     const d=new Date(r.t*1000);
     const time=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
     const f=v=>v!==null?v.toFixed(1)+'°':'--';
-    const ff=v=>v!==null?v.toFixed(1)+'°F':'--';
     const fh=v=>v!==null?v.toFixed(0)+'%':'--';
     return `<tr>
       <td>${time}</td>
       <td>${f(r.v)}</td>
       <td>${f(closest(intd,r.t))}</td>
-      <td>${ff(closest(wat,r.t))}</td>
       <td>${f(closest(cave,r.t))}</td>
       <td>${f(closest(master,r.t))}</td>
       <td>${f(closest(serre,r.t))}</td>
